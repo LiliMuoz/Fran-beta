@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manual de Operaciones — Ingreso y Salida de Vehículos (Zona Franca)</title>
+  <meta name="description" content="Manual corto de operación para control de ingreso y salida de vehículos en zona franca." />
+  <style>
+    :root { --max: 980px; --bg:#0b0c10; --card:#11131a; --text:#e8eaf0; --muted:#a9afc3; --line:#2a2f3d; }
+    body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--text); }
+    header { padding:28px 16px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#0f1220, #0b0c10); }
+    main { max-width:var(--max); margin:0 auto; padding:22px 16px 60px; }
+    .container { display:grid; gap:16px; }
+    h1 { margin:0 0 8px; font-size:26px; }
+    .meta { color:var(--muted); font-size:14px; }
+    nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    nav a { color:var(--text); text-decoration:none; border:1px solid var(--line); padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.03); }
+    nav a:hover { background:rgba(255,255,255,0.07); }
+    section { border:1px solid var(--line); background:var(--card); border-radius:16px; padding:16px; }
+    h2 { margin:0 0 10px; font-size:18px; }
+    h3 { margin:14px 0 8px; font-size:16px; }
+    ul { margin:8px 0 0 18px; }
+    ol { margin:8px 0 0 18px; }
+    .tag { display:inline-block; font-size:12px; padding:4px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted); }
+    .grid { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .callout { border-left:4px solid #7aa2ff; padding:10px 12px; background:rgba(122,162,255,0.08); border-radius:12px; }
+    .warn { border-left-color:#ffcc66; background:rgba(255,204,102,0.10); }
+    .bad { border-left-color:#ff6b6b; background:rgba(255,107,107,0.10); }
+    .small { color:var(--muted); font-size:13px; }
+    footer { max-width:var(--max); margin:0 auto; padding:18px 16px; color:var(--muted); border-top:1px solid var(--line); }
+    code { background:rgba(255,255,255,0.06); padding:2px 6px; border-radius:8px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; overflow:hidden; border-radius:12px; }
+    th, td { border:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+    th { background:rgba(255,255,255,0.04); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <main>
+      <h1>Manual de Operaciones</h1>
+      <div class="meta">
+        Ingreso y salida de vehículos — Zona Franca
+        <span class="tag" style="margin-left:8px;">Versión 1.0</span>
+        <span class="tag" style="margin-left:6px;">Uso interno</span>
+      </div>
+
+      <nav aria-label="Índice">
+        <a href="#objetivo">Objetivo</a>
+        <a href="#alcance">Alcance</a>
+        <a href="#roles">Roles</a>
+        <a href="#requisitos">Requisitos</a>
+        <a href="#ingreso">Procedimiento de ingreso</a>
+        <a href="#salida">Procedimiento de salida</a>
+        <a href="#excepciones">Excepciones</a>
+        <a href="#seguridad">Seguridad y control</a>
+        <a href="#registros">Registros</a>
+        <a href="#kpi">Indicadores</a>
+      </nav>
+    </main>
+  </header>
+
+  <main class="container">
+
+    <section id="objetivo">
+      <h2>1) Objetivo</h2>
+      <p>Establecer un flujo simple y trazable para controlar el <b>ingreso</b> y la <b>salida</b> de vehículos a la zona franca, minimizando riesgos operativos, tiempos de espera y errores de registro.</p>
+    </section>
+
+    <section id="alcance">
+      <h2>2) Alcance</h2>
+      <div class="grid">
+        <div>
+          <h3>Aplica a</h3>
+          <ul>
+            <li>Vehículos de carga (camiones, furgones, contenedores).</li>
+            <li>Vehículos de servicio y mantenimiento autorizados.</li>
+            <li>Vehículos de proveedores con cita o autorización.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>No aplica a</h3>
+          <ul>
+            <li>Peatones (control por protocolo de accesos personales).</li>
+            <li>Vehículos sin autorización o sin documentación mínima.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">Nota: si existe un procedimiento aduanero específico por tipo de mercancía, este manual lo referencia pero no lo reemplaza.</p>
+    </section>
+
+    <section id="roles">
+      <h2>3) Roles y responsabilidades</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rol</th>
+            <th>Responsabilidad principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Operador/a de acceso</td>
+            <td>Verificar documentación, registrar entrada/salida, controlar barrera y orientar al conductor.</td>
+          </tr>
+          <tr>
+            <td>Supervisor/a de operaciones</td>
+            <td>Resolver excepciones, autorizar ingresos fuera de horario, validar incidentes y auditorías de registros.</td>
+          </tr>
+          <tr>
+            <td>Conductor</td>
+            <td>Presentar documentación, seguir señalización, respetar límites de velocidad y rutas internas.</td>
+          </tr>
+          <tr>
+            <td>Seguridad</td>
+            <td>Apoyar en controles aleatorios, manejo de incidentes y restricción de acceso.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="requisitos">
+      <h2>4) Requisitos mínimos (checklist)</h2>
+      <div class="callout warn">
+        <b>Sin requisitos mínimos completos → no se autoriza el ingreso.</b>
+      </div>
+
+      <h3>Documentación del vehículo / conductor</h3>
+      <ul>
+        <li>Identificación del conductor (vigente).</li>
+        <li>Licencia de conducción (vigente y acorde al tipo de vehículo).</li>
+        <li>Placa legible (frontal/trasera).</li>
+      </ul>
+
+      <h3>Documentación del viaje / carga</h3>
+      <ul>
+        <li>Orden de ingreso / cita / autorización (según aplique).</li>
+        <li>Documento de transporte (guía/remisión/carta porte).</li>
+        <li>Información de empresa y contacto en destino interno.</li>
+      </ul>
+
+      <h3>Condiciones operativas</h3>
+      <ul>
+        <li>Estado del vehículo: sin fugas evidentes, carga asegurada.</li>
+        <li>Respeto de señalización, EPP si aplica (casco/chaleco).</li>
+      </ul>
+    </section>
+
+    <section id="ingreso">
+      <h2>5) Procedimiento de ingreso</h2>
+      <ol>
+        <li><b>Recepción:</b> saludar, solicitar identificación y documentos mínimos.</li>
+        <li><b>Validación:</b> confirmar placa, empresa, cita/autorización y destino interno.</li>
+        <li><b>Registro:</b> crear registro de entrada (fecha/hora, placa, conductor, empresa, motivo, destino).</li>
+        <li><b>Inspección rápida:</b> verificación visual (sellos si aplica, carga asegurada, no fugas).</li>
+        <li><b>Autorización:</b> indicar ruta interna y normas (velocidad, zonas restringidas, puntos de espera).</li>
+        <li><b>Apertura de barrera:</b> permitir acceso solo cuando el área esté segura.</li>
+      </ol>
+
+      <div class="callout">
+        <b>Texto estándar para el operador:</b><br/>
+        “Ingreso autorizado. Por favor siga la ruta señalizada hacia <i>[DESTINO]</i>, mantenga velocidad máxima <i>[X km/h]</i> y no se detenga fuera de las zonas permitidas.”
+      </div>
+    </section>
+
+    <section id="salida">
+      <h2>6) Procedimiento de salida</h2>
+      <ol>
+        <li><b>Recepción:</b> solicitar placa e identificación del conductor.</li>
+        <li><b>Verificación:</b> validar que el vehículo tiene registro de entrada y que corresponde al mismo (placa/conductor o cambio autorizado).</li>
+        <li><b>Control documental:</b> confirmar documentos de salida (entrega/recepción, guía/traslado, sello si aplica).</li>
+        <li><b>Inspección rápida:</b> verificación visual (integridad de sellos, carga asegurada, sin fugas).</li>
+        <li><b>Registro:</b> cerrar el registro con fecha/hora de salida, observaciones e incidente (si aplica).</li>
+        <li><b>Apertura de barrera:</b> salida segura y ordenada.</li>
+      </ol>
+
+      <div class="callout warn">
+        <b>Si hay discrepancia</b> (placa distinta, sellos alterados, falta de documento), no autorizar salida y escalar a Supervisor/a.
+      </div>
+    </section>
+
+    <section id="excepciones">
+      <h2>7) Excepciones (qué hacer)</h2>
+
+      <div class="grid">
+        <div class="callout bad">
+          <b>Falta documentación</b>
+          <ul>
+            <li>No autorizar ingreso/salida.</li>
+            <li>Registrar intento y motivo.</li>
+            <li>Escalar a Supervisor/a con evidencia.</li>
+          </ul>
+        </div>
+
+        <div class="callout warn">
+          <b>Ingreso fuera de horario</b>
+          <ul>
+            <li>Validar autorización expresa del Supervisor/a.</li>
+            <li>Registrar “fuera de horario” en observaciones.</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <b>Cambio de conductor</b>
+          <ul>
+            <li>Solicitar documento de relevo/autorización.</li>
+            <li>Actualizar datos del registro antes de autorizar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguridad">
+      <h2>8) Seguridad y control</h2>
+      <ul>
+        <li>Velocidad máxima interna: <b>[X km/h]</b> (ajustar según política local).</li>
+        <li>Zonas restringidas: acceso solo con autorización y acompañamiento si aplica.</li>
+        <li>Controles aleatorios: revisión visual y verificación documental.</li>
+        <li>Incidentes: reportar de inmediato a Seguridad/Supervisor y registrar en el sistema.</li>
+      </ul>
+      <p class="small">Recomendación: señalizar claramente “Punto de control”, “Zona de espera” y “Ruta de salida”.</p>
+    </section>
+
+    <section id="registros">
+      <h2>9) Registros y trazabilidad</h2>
+      <p>Todo movimiento debe quedar registrado. Si no hay sistema, usar planilla controlada.</p>
+      <h3>Campos mínimos</h3>
+      <ul>
+        <li>Fecha/hora entrada y salida</li>
+        <li>Placa, tipo de vehículo</li>
+        <li>Conductor (nombre/ID)</li>
+        <li>Empresa / proveedor</li>
+        <li>Motivo (carga/servicio/visita)</li>
+        <li>Destino interno</li>
+        <li>Observaciones / incidentes</li>
+        <li>Operador responsable</li>
+      </ul>
+    </section>
+
+    <section id="kpi">
+      <h2>10) Indicadores sugeridos (KPI)</h2>
+      <ul>
+        <li><b>Tiempo promedio de control</b> (entrada y salida).</li>
+        <li><b>% rechazos</b> por falta documental.</li>
+        <li><b># incidentes</b> por mes (seguridad, documentación, sellos).</li>
+        <li><b>Volumen</b> de vehículos por franja horaria.</li>
+      </ul>
+      <div class="callout">
+        <b>Tip:</b> revisa semanalmente los KPI y ajusta señalización, turnos o checklist donde haya más fricción.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div><b>Contacto operativo:</b> [correo@empresa.com] — <b>Supervisor/a:</b> [nombre]</div>
+    <div class="small">Última actualización: <span id="date"></span></div>
+  </footer>
+
+  <script>
+    // Pone la fecha de hoy automáticamente (útil para la POC)
+    const d = new Date();
+    document.getElementById("date").textContent = d.toLocaleDateString("es-ES", { year:"numeric", month:"long", day:"numeric" });
+  </script>
+</body>
+</html>
